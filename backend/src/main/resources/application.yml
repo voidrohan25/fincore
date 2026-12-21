@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: fincore-backend
+  datasource:
+    url: jdbc:h2:mem:fincore;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+fincore:
+  jwt:
+    secret: ${JWT_SECRET:fincore-super-secret-signing-key-change-in-production-2026}
+    expiration-ms: 86400000
+  kafka:
+    enabled: ${FINCORE_KAFKA_ENABLED:false}
+    topic: fincore.transactions
+  fraud:
+    high-amount-threshold: 10000.00
+    velocity-window-seconds: 60
+    velocity-max-count: 5
